@@ -21,6 +21,13 @@ BG = "#ffffff"
 FG = "#1f262f"
 MUTED = "#46505b"
 GREY = "#e9e9e9"
+MAP_BG = "#e3f3fb"  # light version of the IDFM sky blue (#bae9fa, the Seine on the plans)
+COPYRIGHT = "© Mylène 12/15/2026"
+
+
+def add_copyright(fig, color=None):
+    fig.text(0.995, 0.008, COPYRIGHT, ha="right", va="bottom", fontsize=8,
+             color=color or MUTED, alpha=0.9)
 TRACK = "#c9ccd1"
 PMR_BLUE = "#69b7e8"
 FAMILY_COLORS = {"RER": "#46505b", "Transilien": "#8d97a3", "TER": "#cdd2d8"}
@@ -37,7 +44,7 @@ BOUNDS = dict(lon=(1.45, 3.35), lat=(48.25, 49.30))  # Île-de-France, roughly
 
 
 def _style(ax, title=None):
-    ax.set_facecolor(BG)
+    ax.set_facecolor(MAP_BG)
     ax.set_xlim(*BOUNDS["lon"])
     ax.set_ylim(*BOUNDS["lat"])
     ax.set_aspect(1 / np.cos(np.radians(48.8)))
@@ -131,6 +138,7 @@ def fig_pulse(running: pd.DataFrame, out: Path, weekday, sunday):
     ax.set_title(f"The daily pulse of Île-de-France trains, Tuesday {weekday.day:%d %b %Y}",
                  color=FG, loc="left", fontsize=13)
     fig.tight_layout()
+    add_copyright(fig)
     fig.savefig(out / "pulse.png", dpi=150, facecolor=BG)
     plt.close(fig)
 
@@ -156,6 +164,7 @@ def fig_snapshots(weekday, seg, tracks, out: Path):
         draw_towns(ax, weekday.stations)
     fig.suptitle("Same network, two moments of a weekday", color=FG, x=0.02, ha="left", fontsize=14)
     fig.tight_layout()
+    add_copyright(fig)
     fig.savefig(out / "snapshots.png", dpi=150, facecolor=BG)
     plt.close(fig)
 
@@ -177,6 +186,7 @@ def fig_isochrone(weekday, seg, tt, out: Path, origin_name="Châtelet - Les Hall
     cb.ax.tick_params(colors=MUTED)
     cb.outline.set_visible(False)
     fig.tight_layout()
+    add_copyright(fig)
     fig.savefig(out / "isochrone_chatelet.png", dpi=150, facecolor=BG)
     plt.close(fig)
 
@@ -195,6 +205,7 @@ def fig_access(weekday, seg, access, out: Path):
     cb.ax.tick_params(colors=MUTED)
     cb.outline.set_visible(False)
     fig.tight_layout()
+    add_copyright(fig)
     fig.savefig(out / "access45.png", dpi=150, facecolor=BG)
     plt.close(fig)
 
@@ -213,6 +224,7 @@ def fig_retention(weekday, seg, retention, out: Path):
     cb.ax.tick_params(colors=MUTED)
     cb.outline.set_visible(False)
     fig.tight_layout()
+    add_copyright(fig)
     fig.savefig(out / "sunday_retention.png", dpi=150, facecolor=BG)
     plt.close(fig)
 
@@ -224,7 +236,7 @@ def gif_day(weekday, seg, tracks, out: Path, start=4 * 3600 + 30 * 60, end=25 * 
     from matplotlib.animation import FuncAnimation, PillowWriter
 
     colors = trip_colors(weekday)
-    paper = "#f4f4f4"
+    paper = MAP_BG
     fig, ax = plt.subplots(figsize=(6.4, 5.4), facecolor=paper, dpi=90)
     _style(ax)
     ax.set_facecolor(paper)
@@ -251,6 +263,7 @@ def gif_day(weekday, seg, tracks, out: Path, start=4 * 3600 + 30 * 60, end=25 * 
         sub.set_text(f"{len(pos)} trains  ·  IDFM timetable, {weekday.day:%a %d %b %Y}")
         return halo, scat, label, sub
 
+    add_copyright(fig)
     anim = FuncAnimation(fig, frame, frames=range(start, end, step), blit=True)
     anim.save(out / "a_day_of_trains.gif", writer=PillowWriter(fps=8))
     plt.close(fig)
@@ -292,6 +305,7 @@ def fig_pmr(weekday, seg, tt, pmr, out: Path, origin_name="Gare de Lyon",
     _style(ax, f"Reachable in 45 min from {origin_name} at 08:00")
     draw_towns(ax, weekday.stations)
     fig.tight_layout()
+    add_copyright(fig)
     fig.savefig(out / "pmr.png", dpi=150, facecolor=BG)
     plt.close(fig)
 
@@ -299,7 +313,7 @@ def fig_pmr(weekday, seg, tt, pmr, out: Path, origin_name="Gare de Lyon",
 def fig_preview(weekday, seg, tracks, out: Path, t=8 * 3600 + 15 * 60):
     """1200 x 630 image for link previews (LinkedIn, Open Graph)."""
     colors = trip_colors(weekday)
-    paper = "#f4f4f4"
+    paper = MAP_BG
     fig = plt.figure(figsize=(12, 6.3), dpi=100, facecolor=paper)
     ax = fig.add_axes([0.36, 0.0, 0.64, 1.0])
     _style(ax)
@@ -318,6 +332,7 @@ def fig_preview(weekday, seg, tracks, out: Path, t=8 * 3600 + 15 * 60):
              "official IDFM timetable", color="#dfe3e7", fontsize=15, va="top", linespacing=1.4)
     fig.text(0.03, 0.12, f"{_clock(t)}  ·  {len(pos)} trains running", color="white", fontsize=15,
              fontweight="bold")
+    add_copyright(fig)
     fig.savefig(out / "preview.png", dpi=100, facecolor=paper)
     plt.close(fig)
 

@@ -1,0 +1,89 @@
+{
+  "weekday": "2027-01-05",
+  "sunday": "2027-01-10",
+  "trains_weekday": 5473,
+  "trains_sunday": 4092,
+  "stations": 471,
+  "peak_trains_running": 422,
+  "peak_time": "07:50",
+  "best_access45_at_8am": [
+    [
+      "Gare du Nord",
+      217
+    ],
+    [
+      "Châtelet - Les Halles",
+      213
+    ],
+    [
+      "Gare de Lyon",
+      205
+    ],
+    [
+      "Luxembourg",
+      201
+    ],
+    [
+      "Saint-Michel Notre-Dame",
+      198
+    ]
+  ],
+  "lowest_sunday_retention": [
+    [
+      "Musée d'Orsay",
+      477,
+      174
+    ],
+    [
+      "Ponthierry - Pringy",
+      72,
+      30
+    ],
+    [
+      "Le Coudray-Montceaux",
+      72,
+      30
+    ],
+    [
+      "Villabé",
+      72,
+      30
+    ],
+    [
+      "Le Plessis Chenet",
+      72,
+      30
+    ],
+    [
+      "Saint-Fargeau",
+      72,
+      30
+    ],
+    [
+      "Boissise-le-Roi",
+      72,
+      30
+    ],
+    [
+      "Vosves",
+      72,
+      30
+    ]
+  ],
+  "median_sunday_retention": 0.752,
+  "stations_wheelchair": {
+    "accessible": 236,
+    "partial": 0,
+    "not_accessible": 0,
+    "unknown": 235
+  },
+  "accessible_trains_share": 0.919,
+  "gare_de_lyon_45min": {
+    "any": 205,
+    "pmr": 119
+  },
+  "median_access45_accessible_stations": {
+    "any": 69.0,
+    "pmr": 34.0
+  }
+}

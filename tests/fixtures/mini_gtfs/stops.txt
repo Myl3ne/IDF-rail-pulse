@@ -1,0 +1,13 @@
+stop_id,stop_code,stop_name,stop_desc,stop_lon,stop_lat,zone_id,stop_url,location_type,parent_station,stop_timezone,level_id,wheelchair_boarding,platform_code,stop_access
+S1,,One,,2.30,48.80,,,1,,,,,,
+S2,,Two,,2.31,48.81,,,1,,,,,,
+S3,,Three,,2.32,48.82,,,1,,,,,,
+S4,,Four,,2.33,48.83,,,1,,,,,,
+S5,,Five,,2.30,48.84,,,1,,,,,,
+S6,,Six,,2.325,48.825,,,1,,,,,,
+Q1,,One,,2.30,48.80,,,0,S1,,,1,,
+Q2,,Two,,2.31,48.81,,,0,S2,,,1,,
+Q3,,Three,,2.32,48.82,,,0,S3,,,2,,
+Q4,,Four,,2.33,48.83,,,0,S4,,,1,,
+Q5,,Five,,2.30,48.84,,,0,S5,,,1,,
+Q6,,Six,,2.325,48.825,,,0,S6,,,0,,

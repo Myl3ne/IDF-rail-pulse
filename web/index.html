@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Île-de-France rail pulse</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<aside id="panel">
+  <header>
+    <h1>Île-de-France rail pulse</h1>
+    <p class="sub">Every RER, Transilien and TER train of one day, replayed from the official IDFM timetable.</p>
+  </header>
+
+  <button id="pmr" class="pmr" aria-pressed="false" title="Show only what a wheelchair user can use">
+    <span class="pmr-icon" aria-hidden="true">&#9855;</span> PMR: accessible journeys
+  </button>
+
+  <div class="row" id="modes">
+    <button data-mode="replay" class="on">Replay</button>
+    <button data-mode="iso">Time from a station</button>
+    <button data-mode="access">Reach in 45 min</button>
+    <button data-mode="sunday">Sunday vs weekday</button>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <div class="row">
+    <button id="play">Pause</button>
+    <select id="speed">
+      <option value="30">30x</option>
+      <option value="120" selected>120x</option>
+      <option value="600">600x</option>
+    </select>
+    <select id="day">
+      <option value="weekday">Weekday</option>
+      <option value="sunday">Sunday</option>
+    </select>
+  </div>
+  <div class="clock"><span id="clock">08:00</span> <span id="count"></span></div>
+  <input id="time" type="range" min="16200" max="93600" step="30" value="28800">
+
+  <div class="row" id="families">
+    <label><input type="checkbox" value="RER" checked> RER</label>
+    <label><input type="checkbox" value="Transilien" checked> Transilien</label>
+    <label><input type="checkbox" value="TER" checked> TER</label>
+  </div>
+
+  <div id="train" class="train-card" hidden></div>
+
+  <canvas id="pulse" width="300" height="70"></canvas>
+  <div id="legend"></div>
+  <p class="foot">Data: <a href="https://data.iledefrance-mobilites.fr/explore/dataset/offre-horaires-tc-gtfs-idfm/">IDFM GTFS</a> (ODbL), <span id="dates"></span>. Planned timetable, not live positions.
+  <a href="https://github.com/Myl3ne/idf-rail-pulse">Source</a></p>
+</aside>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+from_stop_id,to_stop_id,transfer_type,min_transfer_time
+Q3,Q6,2,240
+Q6,Q3,2,240
+Q1,Q1,2,120

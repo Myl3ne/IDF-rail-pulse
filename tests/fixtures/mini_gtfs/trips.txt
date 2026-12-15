@@ -1,0 +1,8 @@
+route_id,service_id,trip_id,trip_headsign,trip_short_name,direction_id,block_id,shape_id,wheelchair_accessible,bikes_allowed
+R_A,WK,A_local,Four,,0,,,1,0
+R_A,WK,A_express,Four,,0,,,2,0
+R_B,WK,B_1,Five,,0,,,1,0
+R_B,WK,B_2,Five,,0,,,1,0
+R_A,WK,A_night,Four,,0,,,1,0
+R_A,SU,A_sunday,Four,,0,,,1,0
+BUS,WK,bus_1,X,,0,,,1,0

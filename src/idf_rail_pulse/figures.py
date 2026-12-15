@@ -296,6 +296,32 @@ def fig_pmr(weekday, seg, tt, pmr, out: Path, origin_name="Gare de Lyon",
     plt.close(fig)
 
 
+def fig_preview(weekday, seg, tracks, out: Path, t=8 * 3600 + 15 * 60):
+    """1200 x 630 image for link previews (LinkedIn, Open Graph)."""
+    colors = trip_colors(weekday)
+    paper = "#f4f4f4"
+    fig = plt.figure(figsize=(12, 6.3), dpi=100, facecolor=paper)
+    ax = fig.add_axes([0.36, 0.0, 0.64, 1.0])
+    _style(ax)
+    ax.set_facecolor(paper)
+    _draw_network(ax, seg, alpha=0.9, lw=1.6)
+    st = weekday.stations
+    ax.scatter(st.lon, st.lat, s=6, c="white", edgecolors=MUTED, linewidths=0.4, zorder=2)
+    draw_towns(ax, st, fontsize=8)
+    pos = positions_at(weekday.stop_times, weekday.stations, t, tracks)
+    ax.scatter(pos.lon, pos.lat, s=50, c="white", edgecolors=FG, linewidths=0.6, zorder=3)
+    ax.scatter(pos.lon, pos.lat, s=18, c=pos.trip_id.map(colors).tolist(), linewidths=0, zorder=4)
+    fig.patches.append(plt.Rectangle((0, 0), 0.36, 1, transform=fig.transFigure, color=MUTED, zorder=0))
+    fig.text(0.03, 0.80, "Île-de-France\nrail pulse", color="white", fontsize=34, fontweight="bold",
+             va="top", linespacing=1.1)
+    fig.text(0.03, 0.50, f"{len(weekday.trips):,} trains, 471 stations,\none day replayed from the\n"
+             "official IDFM timetable", color="#dfe3e7", fontsize=15, va="top", linespacing=1.4)
+    fig.text(0.03, 0.12, f"{_clock(t)}  ·  {len(pos)} trains running", color="white", fontsize=15,
+             fontweight="bold")
+    fig.savefig(out / "preview.png", dpi=100, facecolor=paper)
+    plt.close(fig)
+
+
 def make_all(weekday, sunday, tracks, tt, access, retention, running, out: Path, pmr=None):
     out.mkdir(parents=True, exist_ok=True)
     seg = network_segments(weekday, tracks)
@@ -306,4 +332,5 @@ def make_all(weekday, sunday, tracks, tt, access, retention, running, out: Path,
     fig_retention(weekday, seg, retention, out)
     if pmr is not None:
         fig_pmr(weekday, seg, tt, pmr, out)
+    fig_preview(weekday, seg, tracks, out)
     gif_day(weekday, seg, tracks, out)

@@ -123,6 +123,8 @@ def main(argv=None):
     if not a.no_figures:
         from .figures import make_all
         make_all(weekday, sunday, tracks, tt, access, retention, running, a.figures, pmr)
+        import shutil
+        shutil.copy(a.figures / "preview.png", a.web.parent / "preview.png")  # link preview image
 
 
 def pmr_filters(day, tt) -> dict:

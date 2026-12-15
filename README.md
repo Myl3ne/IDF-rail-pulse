@@ -1,10 +1,10 @@
-# idf-rail-pulse
+# IDF-rail-pulse
 
 **A day of Île-de-France trains, replayed from the official timetable, and a few questions I was curious about along the way.**
 
 ![A day of trains in Île-de-France](docs/img/a_day_of_trains.gif)
 
-Every RER, Transilien and TER train that runs on a typical Tuesday (5,473 trains, 471 stations), moving from station to station as the [IDFM](https://www.iledefrance-mobilites.fr/) timetable says it should. **Try the interactive map: [myl3ne.github.io/idf-rail-pulse](https://myl3ne.github.io/idf-rail-pulse/)** (or open [`web/`](web/) locally).
+Every RER, Transilien and TER train that runs on a typical Tuesday (5,473 trains, 471 stations), moving from station to station as the [IDFM](https://www.iledefrance-mobilites.fr/) timetable says it should. **Try the interactive map: [myl3ne.github.io/IDF-rail-pulse](https://myl3ne.github.io/IDF-rail-pulse/)** (or open [`web/`](web/) locally).
 
 ## Why this project
 

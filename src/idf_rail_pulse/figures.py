@@ -21,7 +21,8 @@ BG = "#ffffff"
 FG = "#1f262f"
 MUTED = "#46505b"
 GREY = "#e9e9e9"
-MAP_BG = "#e3f3fb"  # light version of the IDFM sky blue (#bae9fa, the Seine on the plans)
+MAP_BG = "#ffffff"  # white, like the paper of the IDFM plans
+NAVIGO_BLUE = "#69b7e8"  # IDFM light blue (Navigo, accessibility on the plans)
 COPYRIGHT = "© Mylène 12/15/2026"
 
 
@@ -325,12 +326,13 @@ def fig_preview(weekday, seg, tracks, out: Path, t=8 * 3600 + 15 * 60):
     pos = positions_at(weekday.stop_times, weekday.stations, t, tracks)
     ax.scatter(pos.lon, pos.lat, s=50, c="white", edgecolors=FG, linewidths=0.6, zorder=3)
     ax.scatter(pos.lon, pos.lat, s=18, c=pos.trip_id.map(colors).tolist(), linewidths=0, zorder=4)
-    fig.patches.append(plt.Rectangle((0, 0), 0.36, 1, transform=fig.transFigure, color=MUTED, zorder=0))
+    fig.patches.append(plt.Rectangle((0, 0), 0.36, 1, transform=fig.transFigure, color=NAVIGO_BLUE,
+                                     zorder=0))
     fig.text(0.03, 0.80, "Île-de-France\nrail pulse", color="white", fontsize=34, fontweight="bold",
              va="top", linespacing=1.1)
     fig.text(0.03, 0.50, f"{len(weekday.trips):,} trains, 471 stations,\none day replayed from the\n"
-             "official IDFM timetable", color="#dfe3e7", fontsize=15, va="top", linespacing=1.4)
-    fig.text(0.03, 0.12, f"{_clock(t)}  ·  {len(pos)} trains running", color="white", fontsize=15,
+             "official IDFM timetable", color=FG, fontsize=15, va="top", linespacing=1.4)
+    fig.text(0.03, 0.12, f"{_clock(t)}  ·  {len(pos)} trains running", color=FG, fontsize=15,
              fontweight="bold")
     add_copyright(fig)
     fig.savefig(out / "preview.png", dpi=100, facecolor=paper)
